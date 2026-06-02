@@ -64,17 +64,23 @@ são as *reps válidas* usadas na análise.
 | MVC 1500t   | `dados/fase-a/mvc-1500t`  | `dados/fase-b/mvc-1500t`  |
 | WebFlux     | `dados/fase-a/webflux`    | `dados/fase-b/webflux`    |
 
-## Scripts principais
+## Scripts de análise
 
-- `scripts-analise-r/analise_final_5reps.R` — análise estatística da Fase A
-  (P50, P95, RPS, CPU, IC 95% pela distribuição *t* de Student).
-- `scripts-analise-r/analise_fase_b_completa.R` — análise estatística da
-  Fase B.
-- `scripts-analise-r/analise_shapiro_t_wilcoxon.R` — teste de
-  Shapiro-Wilk seguido de *t* de Welch ou Wilcoxon (Mann-Whitney) para
-  comparação MVC vs WebFlux.
-- `scripts-analise-r/grafico_p95_fases_linha.R` — geração da figura
-  `fig_p95_fases_linha.pdf` apresentada no artigo.
+Os cinco scripts em `scripts-analise-r/` correspondem diretamente aos
+resultados apresentados no artigo:
+
+- `analise_final_5reps.R` — médias, IC 95%, RPS e uso de CPU dos cenários
+  da **Fase A** (linhas da Tabela 1 referentes a 4 vCPUs).
+- `analise_fase_b_completa.R` — médias, IC 95%, RPS e uso de CPU dos
+  cenários da **Fase B** (linhas da Tabela 1 referentes a 8 vCPUs).
+- `welch_fase_a_completa.R` — Shapiro-Wilk seguido de *t* de Welch ou
+  Wilcoxon (Mann-Whitney), com Cohen's *d* / *r* rank-biserial, na
+  comparação MVC vs WebFlux da **Fase A** (linhas da Tabela 2).
+- `welch_fase_b_completa.R` — mesmo procedimento aplicado à **Fase B**
+  (linhas da Tabela 2).
+- `grafico_p95_fases_linha.R` — gera a figura `fig_p95_fases_linha.pdf`
+  do artigo (latência P95 do MVC vs WebFlux em função do *pool* nas
+  duas fases).
 
 ## Versões
 
