@@ -76,25 +76,7 @@ são as *reps válidas* usadas na análise.
 - `scripts-analise-r/grafico_p95_fases_linha.R` — geração da figura
   `fig_p95_fases_linha.pdf` apresentada no artigo.
 
-## Reprodução
-
-1. **Banco de dados**: subir o PostgreSQL via
-   `scripts-coleta/docker-compose.yml` e aplicar `setup-database.sql`.
-2. **Aplicações**: compilar e empacotar com `mvn package` em
-   `aplicacoes/app-mvc-io-db` e `aplicacoes/app-webflux-io-db`. As
-   aplicações expõem o *endpoint* `GET /api/io`, que executa uma consulta
-   `pg_sleep(0.1)` no PostgreSQL.
-3. **Carga**: executar `scripts-carga/scriptk6.js` com k6, ajustando o
-   `BASE_URL` para a instância da aplicação. O script realiza 60 s de
-   *warmup* com 70 VUs seguido de 40 s de regime estacionário com 1500
-   VUs.
-4. **Coleta**: `scripts-coleta/coleta-metricas.sh` é executado em
-   paralelo, conectando via SSH à máquina da aplicação para registrar
-   métricas do processo Java a cada segundo.
-5. **Análise**: rodar os scripts R em `scripts-analise-r/` para
-   reproduzir as tabelas e gráficos do artigo.
-
-## Versões utilizadas
+## Versões
 
 - OpenJDK 21 (LTS)
 - Spring Boot 3.x
